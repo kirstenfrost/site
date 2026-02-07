@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Планировщик: День, Неделя, Месяц</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            min-height: 100vh; 
+            padding: 20px; 
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { text-align: center; color: white; margin-bottom: 30px; font-size: 2.5em; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        
+        .tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .tab { padding: 12px 24px; background: rgba(255,255,255,0.2); color: white; border: none; border-radius: 50px; cursor: pointer; transition: all 0.3s; font-weight: bold; }
+        .tab.active { background: white; color: #667eea; transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .tab:hover { transform: scale(1.02); }
+        
+        .planner { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        
+        /* День */
+        .day-view { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; }
+        .time-slots { display: flex; flex-direction: column; gap: 10px; }
+        .time-slot { padding: 15px; background: #f8f9ff; border-radius: 10px; border-left: 4px solid #667eea; cursor: pointer; transition: all 0.3s; }
+        .time-slot:hover { background: #e8ecff; transform: translateX(5px); }
+        .time-slot input { width: 100%; border: none; background: none; font-size: 1em; outline: none; padding: 5px; }
+        
+        /* Неделя */
+        .week-view table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .week-view th, .week-view td { padding: 12px; text-align: center; border: 1px solid #eee; }
+        .week-view th { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+        .week-view td { background: #f8f9ff; position: relative; cursor: pointer; transition: background 0.3s; }
+        .week-view td:hover { background: #e8ecff; }
+        .week-view input { width: 90%; border: none; background: none; outline: none; }
+        
+        /* Месяц */
+        .month-view { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+        .month-day { aspect-ratio: 1; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border-radius: 10px; padding: 10px; cursor: pointer; transition: all 0.3s; display: flex; flex-direction: column; }
+        .month-day:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .month-day input { background: rgba(255,255,255,0.3); border: none; border-radius: 5px; color: white; font-size: 0.8em; outline: none; margin-top: 5px; }
+        .month-day.done { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); text-decoration: line-through; opacity: 0.8; }
+        
+        .add-task { margin-top: 20px; display: flex; gap: 10px; }
+        .add-task input { flex: 1; padding: 12px; border: 2px solid #667eea; border-radius: 10px; outline: none; }
+        .add-task button { padding: 12px 24px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; transition: transform 0.3s; }
+        .add-task button:hover { transform: scale(1.05); }
+        
+        @media (max-width: 768px) {
+            .day-view { grid-template-columns: 1fr; }
+            .tabs { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗓️ Мой Планировщик</h1>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchView('day')">Сегодня</button>
+            <button class="tab" onclick="switchView('week')">Неделя</button>
+            <button class="tab" onclick="switchView('month')">Месяц</button>
+        </div>
+        
+        <div id="planner" class="planner">
+            <!-- День -->
+            <div id="day-view" class="view active">
+                <div class="day-view">
+                    <div class="time-slots">
+                        <h3 style="color: #667eea; margin-bottom: 20px;">Часы дня (7:00 - 23:00)</h3>
+                        <div class="time-slot" data-time="07:00"><input placeholder="7:00 - Утро: зарядка" onblur="saveTask(this)"></div>
+                        <div class="time-slot" data-time="09:00"><input placeholder="9:00 - Завтрак, работа" onblur="saveTask(this)"></div>
+                        <div class="time-slot" data-time="12:00"><input placeholder="12:00 - Обед" onblur="saveTask(this)"></div>
+                        <div class="time-slot" data-time="14:00"><input placeholder="14:00 - Основная работа" onblur="saveTask(this)"></div>
+                        <div class="time-slot" data-time="18:00"><input placeholder="18:00 - Ужин" onblur="saveTask(this)"></div>
+                        <div class="time-slot" data-time="20:00"><input placeholder="20:00 - Спорт/хобби" onblur="saveTask(this)"></div>
+                        <div class="time-slot" data-time="22:00"><input placeholder="22:00 - Подготовка ко сну" onblur="saveTask(this)"></div>
+                    </div>
+                </div>
+                <div class="add-task">
+                    <input id="day-task" placeholder="Добавить задачу на сегодня..." />
+                    <button onclick="addTask('day')">Добавить</button>
+                </div>
+            </div>
+            
+            <!-- Неделя -->
+            <div id="week-view" class="view">
+                <h3 style="color: #667eea; margin-bottom: 20px;">План на неделю</h3>
+                <table class="week-view">
+                    <thead>
+                        <tr><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Вс</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td onclick="editWeek(this)"><input placeholder="Пн задачи"></td>
+                            <td onclick="editWeek(this)"><input placeholder="Вт задачи"></td>
+                            <td onclick="editWeek(this)"><input placeholder="Ср задачи"></td>
+                            <td onclick="editWeek(this)"><input placeholder="Чт задачи"></td>
+                            <td onclick="editWeek(this)"><input placeholder="Пт задачи"></td>
+                            <td onclick="editWeek(this)"><input placeholder="Сб: отдых"></td>
+                            <td onclick="editWeek(this)"><input placeholder="Вс: планирование"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="add-task">
+                    <input id="week-task" placeholder="Добавить задачу на неделю..." />
+                    <button onclick="addTask('week')">Добавить</button>
+                </div>
+            </div>
+            
+            <!-- Месяц -->
+            <div id="month-view" class="view">
+                <h3 style="color: #667eea; margin-bottom: 20px;">План на месяц (Февраль 2026)</h3>
+                <div class="month-view" id="month-days">
+                    <!-- Динамически генерируется -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentDate = new Date('2026-02-07'); // Сегодня: 7 февраля 2026
+        let data = { day: {}, week: {}, month: {} };
+
+        function switchView(view) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(view + '-view').classList.add('active');
+            event.target.classList.add('active');
+            if (view === 'month') generateMonth();
+        }
+
+        function saveTask(input) {
+            const slot = input.closest('.time-slot');
+            const time = slot.dataset.time;
+            data.day[time] = input.value;
+            localStorage.setItem('plannerData', JSON.stringify(data));
+        }
+
+        function addTask(type) {
+            const input = document.getElementById(type + '-task');
+            if (input.value) {
+                // Добавляем в data и обновляем UI (упрощенно)
+                input.value = '';
+            }
+        }
+
+        function editWeek(cell) {
+            const input = cell.querySelector('input');
+            input.style.display = 'block';
+            input.focus();
+        }
+
+        function generateMonth() {
+            const container = document.getElementById('month-days');
+            container.innerHTML = '';
+            const daysInMonth = 28; // Февраль 2026
+            for (let i = 1; i <= daysInMonth; i++) {
+                const day = document.createElement('div');
+                day.className = 'month-day';
+                day.innerHTML = `
+                    <strong>${i}</strong>
+                    <input placeholder="Задача на ${i} число" onblur="saveMonth(this, ${i})">
+                    <small onclick="toggleDone(this)">✓</small>
+                `;
+                container.appendChild(day);
+            }
+        }
+
+        function saveMonth(input, day) {
+            data.month[day] = input.value;
+            localStorage.setItem('plannerData', JSON.stringify(data));
+        }
+
+        function toggleDone(el) {
+            el.closest('.month-day').classList.toggle('done');
+        }
+
+        // Загрузка данных
+        const saved = localStorage.getItem('plannerData');
+        if (saved) data = JSON.parse(saved);
+
+        // Инициализация
+        generateMonth();
+    </script>
+</body>
+</html>
