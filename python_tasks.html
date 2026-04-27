@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Задания для 9-го Класса</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+
+        .task-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        .task-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .task-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 2em;
+        }
+
+        .task-title {
+            font-size: 1.8em;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .task-subtitle {
+            font-size: 1em;
+            color: #667eea;
+            margin-top: 5px;
+        }
+
+        .task-description {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 25px;
+        }
+
+        .task-example {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .task-example h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .task-example p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .hint-section {
+            margin-top: 30px;
+        }
+
+        .hint-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hint-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .hint-button:active {
+            transform: scale(0.98);
+        }
+
+        .hint-content {
+            display: none;
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hint-content.show {
+            display: block;
+        }
+
+        .hint-content h4 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .hint-content p {
+            color: #856404;
+            line-height: 1.6;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            background: #ffc107;
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-left: 15px;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            padding: 20px;
+            opacity: 0.8;
+        }
+
+        .python-logo {
+            display: inline-block;
+            background: #3776ab;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="python-logo">🐍 Python</div>
+            <h1>Задания для 9-го Класса</h1>
+            <p>Изучаем программирование через интересные задачи</p>
+        </header>
+
+        <main>
+            <article class="task-card">
+                <div class="task-header">
+                    <div class="task-icon">🎮</div>
+                    <div>
+                        <div class="task-title">
+                            Игра "Быки и коровы"
+                            <span class="difficulty-badge">Средний уровень</span>
+                        </div>
+                        <div class="task-subtitle">Логика на вложенных циклах</div>
+                    </div>
+                </div>
+
+                <div class="task-description">
+                    <p><strong>Классическая игра, которая учит правильно сравнивать элементы строк/списков.</strong></p>
+                    <br>
+                    <p><strong>Задача:</strong> Компьютер загадывает 4-значное число с неповторяющимися цифрами (например, 1234). Игрок вводит свою догадку. Программа отвечает: "Быков: X (цифры на своих местах), Коров: Y (цифры есть, но не на своих местах)". Игра продолжается в <code>while True</code>, пока игрок не угадает число.</p>
+                </div>
+
+                <div class="task-example">
+                    <h4>📋 Пример работы программы:</h4>
+                    <p><strong>Загадано:</strong> 4271</p>
+                    <p><strong>Игрок ввел:</strong> 1234</p>
+                    <p><strong>Результат:</strong> Быки: 1 (цифра 2 на своем месте), Коровы: 2 (цифры 1 и 4 есть, но не на своих местах)</p>
+                    <br>
+                    <p>Программа должна проверить каждую цифру догадки игрока против загаданного числа и определить:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>«Быки» — цифры, которые совпадают и находятся на правильных позициях</li>
+                        <li>«Коровы» — цифры, которые есть в загаданном числе, но находятся на неправильных позициях</li>
+                    </ul>
+                </div>
+
+                <div class="hint-section">
+                    <button class="hint-button" onclick="toggleHint()">
+                        💡 Показать подсказку
+                    </button>
+
+                    <div class="hint-content" id="hintContent">
+                        <h4>💡 Подсказка к решению:</h4>
+                        <p><strong>Шаг 1:</strong> Превратите числа в строки или списки для удобного сравнения по позициям.</p>
+                        <p><strong>Шаг 2:</strong> Используйте два цикла <code>for</code> для сравнения каждой цифры догадки с каждой цифрой загаданного числа.</p>
+                        <p><strong>Шаг 3:</strong> Сначала найдите всех «быков» (совпадения по позиции), затем «коров» (совпадения без учёта позиции).</p>
+                        
+                        <div class="code-block">
+# Пример структуры решения:
+
+import random
+
+# Генерация числа с неповторяющимися цифрами
+def generate_number():
+    digits = list('0123456789')
+    random.shuffle(digits)
+    return ''.join(digits[:4])
+
+# Подсчёт быков и коров
+def count_bulls_cows(secret, guess):
+    bulls = 0
+    cows = 0
+    
+    for i in range(len(secret)):
+        if guess[i] == secret[i]:
+            bulls += 1
+        elif guess[i] in secret:
+            cows += 1
+    
+    return bulls, cows
+
+# Основной цикл игры
+secret_number = generate_number()
+while True:
+    player_guess = input("Введите вашу догадку: ")
+    bulls, cows = count_bulls_cows(secret_number, player_guess)
+    print(f"Быков: {bulls}, Коров: {cows}")
+    
+    if bulls == 4:
+        print("Поздравляю! Вы угадали число!")
+        break
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </main>
+
+        <footer>
+            <p>Создано для изучения Python 🐍 | 9-й класс</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleHint() {
+            const hintContent = document.getElementById('hintContent');
+            const button = document.querySelector('.hint-button');
+            
+            hintContent.classList.toggle('show');
+            
+            if (hintContent.classList.contains('show')) {
+                button.innerHTML = '🔒 Скрыть подсказку';
+            } else {
+                button.innerHTML = '💡 Показать подсказку';
+            }
+        }
+    </script>
+</body>
+</html>
